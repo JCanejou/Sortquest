@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito", "Segoe UI", Arial, sans-serif;
+  --color-ink: #2B2347;
+  --color-ink-soft: #6B6290;
+  --color-paper: #FFF9F0;
+  --color-grape: #7C5CFF;
+  --color-grape-dark: #5B3FD9;
+  --color-mint: #2FCB7A;
+  --color-mint-dark: #1FA35F;
+  --color-coral: #FF5D6C;
+  --color-coral-dark: #D93D4C;
+  --color-sun: #FFC93C;
+  --color-sun-dark: #E0A400;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+.btn3d {
+  border-bottom-width: 5px;
+  transition: transform 80ms ease, border-bottom-width 80ms ease;
+}
+
+.btn3d:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.dots-bg {
+  background-image: radial-gradient(rgba(124, 92, 255, 0.10) 2px, transparent 2px);
+  background-size: 22px 22px;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 360ms ease;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { border-radius: 50% 50% 48% 52% / 52% 48% 52% 48%; }
+  50% { border-radius: 48% 52% 52% 48% / 48% 52% 48% 52%; }
+}
+
+@keyframes rise {
+  from { transform: translateY(0); opacity: 0.7; }
+  to { transform: translateY(-260px); opacity: 0; }
+}
+
+.rise {
+  animation: rise linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 201, 60, 0.75); }
+  100% { box-shadow: 0 0 0 16px rgba(255, 201, 60, 0); }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.1s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob, .rise, .pulse-ring, .shake {
+    animation: none;
+  }
+}
